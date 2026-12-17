@@ -1,0 +1,33 @@
+# 推广视频工程：依赖、产物、工具二进制、纹理素材、截图
+promo-video/node_modules/
+promo-video/out/
+promo-video/tools/
+promo-video/.cache/
+promo-video/public/
+promo-shots/
+
+# 本地数据与运行缓存
+analytics/data/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.log
+
+# 环境变量与密钥
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# 编辑器 / 系统缓存
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

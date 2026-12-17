@@ -1,0 +1,81 @@
+fs:879272 | Low Thud | 0.53s | Qvantor | dl 252 | rating 4.7 (6)
+   desc: Low thud: a short dull thump on 49 Hz with a puff of brown noise, dark and dry, half a second. For falls, drops, heavy objects, UI and games. Open its preset in Chisper, a free browser synth, play it and tweak it to your needs: https://chisper.qvantor.org/?pre
+   page: https://freesound.org/people/Qvantor/sounds/879272/
+fs:648729 | Cinematic Woosh SFX-010.wav | 1.75s | AudioPapkin | dl 1220 | rating 4.9 (9)
+   desc: Support me buy me coffee : https://buymeacoffee.com/audiopapkin Cinematic Woosh effect,is perfect for cinematic uses,video games. Effects recorded from the field. Recording gear-Zoom h6 and Microphone - RØDE NTG5 REAPER DAW - audio processing
+   page: https://freesound.org/people/AudioPapkin/sounds/648729/
+fs:648732 | Cinematic Woosh SFX-011.wav | 2.31s | AudioPapkin | dl 622 | rating 4.8 (8)
+   desc: Support me buy me coffee : https://buymeacoffee.com/audiopapkin Cinematic Woosh effect,is perfect for cinematic uses,video games. Effects recorded from the field. Recording gear-Zoom h6 and Microphone - RØDE NTG5 REAPER DAW - audio processing
+   page: https://freesound.org/people/AudioPapkin/sounds/648732/
+fs:882994 | Deep Boom Hit | 1.76s | Ontrar-dd | dl 179 | rating 4.7 (6)
+   desc: Deep Boom Hit, meant to be used in a trailer for example
+   page: https://freesound.org/people/Ontrar-dd/sounds/882994/
+fs:859482 | Cinematic Riser #3 subtle | 3.00s | BeaconStudio | dl 802 | rating 4.9 (8)
+   desc: A short and subtle FX riser created and processed in-studio. The sample was created by taking several different low frequency sounds and combining and processing them.
+   page: https://freesound.org/people/BeaconStudio/sounds/859482/
+fs:511865 | Riser Hit sfx 019.wav | 3.59s | AudioPapkin | dl 307 | rating 4.8 (4)
+   desc: Support me buy me coffee : https://buymeacoffee.com/audiopapkin Riser Hit effect,is perfect for cinematic uses,video games. Effects recorded from the field. Recording gear-Zoom h6 and microphone Oktava MK-012-01. Cubase 10.5 Sampler Native instruments Kontakt 
+   page: https://freesound.org/people/AudioPapkin/sounds/511865/
+fs:812644 | Sound Design Elements Whoosh SFX 009 | 3.09s | AudioPapkin | dl 120 | rating 5.0 (6)
+   desc: Support me buy me coffee : https://ko-fi.com/audiopapkin Support me buy me coffee : https://buymeacoffee.com/audiopapkin Sound Design Elements Whoosh SFX ,is perfect for cinematic uses,video games. Effects recorded from the field. Recording gear-Tascam Portaca
+   page: https://freesound.org/people/AudioPapkin/sounds/812644/
+fs:812688 | Sound Design Elements Whoosh SFX 051 | 2.38s | AudioPapkin | dl 368 | rating 4.1 (14)
+   desc: Support me buy me coffee : https://ko-fi.com/audiopapkin Support me buy me coffee : https://buymeacoffee.com/audiopapkin Sound Design Elements Whoosh SFX ,is perfect for cinematic uses,video games. Effects recorded from the field. Recording gear-Tascam Portaca
+   page: https://freesound.org/people/AudioPapkin/sounds/812688/
+fs:812682 | Sound Design Elements Whoosh SFX 045 | 2.15s | AudioPapkin | dl 259 | rating 4.8 (5)
+   desc: Support me buy me coffee : https://ko-fi.com/audiopapkin Support me buy me coffee : https://buymeacoffee.com/audiopapkin Sound Design Elements Whoosh SFX ,is perfect for cinematic uses,video games. Effects recorded from the field. Recording gear-Tascam Portaca
+   page: https://freesound.org/people/AudioPapkin/sounds/812682/
+fs:812681 | Sound Design Elements Whoosh SFX 044 | 2.38s | AudioPapkin | dl 259 | rating 5.0 (5)
+   desc: Support me buy me coffee : https://ko-fi.com/audiopapkin Support me buy me coffee : https://buymeacoffee.com/audiopapkin Sound Design Elements Whoosh SFX ,is perfect for cinematic uses,video games. Effects recorded from the field. Recording gear-Tascam Portaca
+   page: https://freesound.org/people/AudioPapkin/sounds/812681/
+fs:348239 | MECH-KEYBOARD-01.wav | 1.28s | newagesoup | dl 2585 | rating 4.6 (34)
+   desc: 06.22.16: A keystroke from my Razer Blackwidow (2013)
+   page: https://freesound.org/people/newagesoup/sounds/348239/
+fs:348238 | MECH-KEYBOARD-02.wav | 1.28s | newagesoup | dl 1567 | rating 4.9 (20)
+   desc: 06.22.16: A keystroke from my Razer Blackwidow (2013)
+   page: https://freesound.org/people/newagesoup/sounds/348238/
+fs:564229 | The Click of a Mouse | 0.46s | njjjjjjjjjjjjjjjjjjjjjjjj | dl 121 | rating 4.8 (4)
+   desc: Hey everyone! Feel free to use this sound in all your projects. Thanks!
+   page: https://freesound.org/people/njjjjjjjjjjjjjjjjjjjjjjjj/sounds/564229/
+fs:678248 | Mouse Click Sound.mp3 | 1.24s | Pixeliota | dl 29087 | rating 4.7 (652)
+   desc: Click Sounds From A Computer Mouse Use This Sound For Animations, Games, Videos... And Whatever You Like One Click Sound
+   page: https://freesound.org/people/Pixeliota/sounds/678248/
+fs:880771 | Sparkle Burst | 2.60s | Qvantor | dl 394 | rating 4.4 (8)
+   desc: Sparkle burst: a burst of air and a scatter of tiny bells exploding outward, with a long bright echo. For magic explosions, confetti, firework sparks and pickups. Open its preset in Chisper, a free browser synth, play it and tweak it to your needs: https://chi
+   page: https://freesound.org/people/Qvantor/sounds/880771/
+fs:879797 | Shine Chime | 2.37s | Qvantor | dl 608 | rating 5.0 (14)
+   desc: Shine: a fast glittering run of high chimes sweeping up, with bright echoes. For shine, sparkle, highlights, reveals and magic. Open its preset in Chisper, a free browser synth, play it and tweak it to your needs: https://chisper.qvantor.org/?preset=121e2961-d
+   page: https://freesound.org/people/Qvantor/sounds/879797/
+fs:558238 | Distorted Impact Short.wav | 3.00s | Rizzard | dl 601 | rating 4.8 (8)
+   desc: Distorted, short Impact.
+   page: https://freesound.org/people/Rizzard/sounds/558238/
+fs:428073 | Sub Drop Smooth.wav | 3.76s | newagesoup | dl 4770 | rating 4.7 (74)
+   desc: Made from a tom drum I created with Xfer Serum in Reaper. Rendered the instrument as audio, then, sampled a small section of the tom and looped it infinitely to create a static frequency. Then I added the ReaPitch VST and created a smooth automation curve down
+   page: https://freesound.org/people/newagesoup/sounds/428073/
+fs:878248 | UI Hover Micro Swish | 0.22s | Qvantor | dl 260 | rating 4.8 (4)
+   desc: Very short airy swish moving a little from left to right, for hovers, swipes and cards. Open its preset in Chisper, a free browser synth, and tweak it to your needs: https://chisper.qvantor.org/?preset=aca36d0d-f69c-454d-8b71-16704878c201&amp;pack=ui-sounds-cl
+   page: https://freesound.org/people/Qvantor/sounds/878248/
+fs:653910 | soft-hit.wav | 0.26s | Krokulator | dl 585 | rating 4.9 (10)
+   desc: A soft hit sound.
+   page: https://freesound.org/people/Krokulator/sounds/653910/
+fs:336495 | LowHit_01.wav | 0.16s | Faulkin | dl 1625 | rating 4.3 (18)
+   desc: A short muffled thud.
+   page: https://freesound.org/people/Faulkin/sounds/336495/
+fs:584729 | switch kick click wav | 0.58s | Ambiabstract | dl 603 | rating 4.6 (13)
+   desc: switch kick click wav
+   page: https://freesound.org/people/Ambiabstract/sounds/584729/
+fs:874468 | Deep Click | 0.19s | loganzsound | dl 57 | rating None (None)
+   desc: A deep click of a switch.
+   page: https://freesound.org/people/loganzsound/sounds/874468/
+fs:842480 | Switch-090 | 0.29s | Moulaythami | dl 307 | rating 4.6 (8)
+   desc: A clean, mechanical switch sound featuring a quick click followed by a subtle snap, ideal for toggles, buttons, or power controls.
+   page: https://freesound.org/people/Moulaythami/sounds/842480/
+fs:786514 | swoosh_v2 | 0.30s | migoreng1 | dl 390 | rating 5.0 (7)
+   desc: This swoosh sound is a short, descending-frequency effect designed to create a smooth and dynamic auditory cue. Built using a sine wave, ensuring a smooth, clean, and natural tonal quality without harsh or mechanical artifacts. Purpose and Feel: - The descendi
+   page: https://freesound.org/people/migoreng1/sounds/786514/
+fs:632763 | Transition Swoosh | 1.49s | adh.dreaming | dl 3389 | rating 4.0 (24)
+   desc: Swoosh.
+   page: https://freesound.org/people/adh.dreaming/sounds/632763/
+fs:683101 | quick woosh | 2.05s | florianreichelt | dl 25606 | rating 4.7 (566)
+   desc: If you want to support me and my work or acknowledge that I provide my soundeffects for free - how about signing up to Epidemic Sound via the following link: http://share.epidemicsound.com/flo Epidemic Sound offers a massive library of sound effects and music 
+   page: https://freesound.org/people/florianreichelt/sounds/683101/

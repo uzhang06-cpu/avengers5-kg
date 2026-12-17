@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>复联5知识图谱 · 访问统计</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23090B10'/%3E%3Cpath d='M20 7.5l11.5 23h-5.2L20 17.2 13.7 30.5H8.5L20 7.5z' fill='%23F59E0B'/%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0b0d12;
+  --surface: #141821;
+  --surface-2: #1b202c;
+  --border: #242b3a;
+  --text: #e9edf5;
+  --muted: #98a3b8;
+  --faint: #6b7689;
+  --accent: #f59e0b;
+  --s1: #338ced;
+  --s2: #e76624;
+  --good: #0aac23;
+  --radius: 14px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+
+.gate { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.gate-card { width: min(380px, 100%); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
+.gate-card h1 { font-size: 18px; margin: 0 0 6px; }
+.gate-card p { color: var(--muted); margin: 0 0 18px; }
+.gate-row { display: flex; gap: 8px; }
+.gate-row input { flex: 1; min-width: 0; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; outline: none; }
+.gate-row input:focus { border-color: var(--accent); }
+.btn { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; cursor: pointer; white-space: nowrap; transition: background .15s, border-color .15s; }
+.btn:hover { background: #232a38; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #1a1203; font-weight: 600; }
+.btn.primary:hover { background: #fbb039; }
+.gate-err { color: #f18a59; margin: 10px 0 0; min-height: 20px; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 22px 20px 60px; }
+header.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 20px; }
+header.top h1 { font-size: 20px; margin: 0; letter-spacing: .01em; }
+header.top .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 10px; vertical-align: 2px; }
+.top-meta { color: var(--muted); font-size: 12px; margin-left: 4px; }
+.top-right { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.seg { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 3px; }
+.seg button { background: none; border: 0; padding: 5px 12px; border-radius: 7px; cursor: pointer; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--surface-2); color: var(--text); }
+
+.kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 16px 14px; }
+.kpi .k { color: var(--muted); font-size: 12px; }
+.kpi .v { font-size: 28px; font-weight: 650; letter-spacing: -.01em; margin-top: 4px; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.kpi .v small { font-size: 13px; font-weight: 500; color: var(--muted); margin-left: 3px; }
+.kpi .s { color: var(--faint); font-size: 12px; margin-top: 4px; }
+
+.grid { display: grid; gap: 12px; margin-bottom: 12px; }
+.g-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px 14px; min-width: 0; }
+.card h2 { font-size: 14px; font-weight: 600; margin: 0 0 2px; }
+.card .sub { color: var(--muted); font-size: 12px; margin: 0 0 12px; }
+.card-head { display: flex; align-items: baseline; gap: 10px; }
+.card-head .sub { margin-left: auto; }
+
+.legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 6px; flex-wrap: wrap; }
+.legend i { display: inline-block; vertical-align: middle; margin-right: 6px; }
+.sw-bar { width: 10px; height: 10px; border-radius: 2px; background: var(--s1); }
+.sw-line { width: 16px; height: 2px; background: var(--s2); border-radius: 1px; }
+
+.trend-wrap { position: relative; width: 100%; }
+.trend-wrap svg { display: block; width: 100%; height: auto; overflow: visible; }
+.tip { position: absolute; pointer-events: none; background: #0b0d12; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 12px; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,.4); z-index: 5; }
+.tip b { display: block; margin-bottom: 2px; font-weight: 600; }
+.tip span { color: var(--muted); }
+.tip em { font-style: normal; color: var(--text); font-variant-numeric: tabular-nums; }
+
+details.tbl { margin-top: 8px; }
+details.tbl summary { cursor: pointer; color: var(--muted); font-size: 12px; user-select: none; }
+details.tbl summary:hover { color: var(--text); }
+.tbl-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; font-variant-numeric: tabular-nums; }
+th { color: var(--faint); font-weight: 500; font-size: 12px; }
+td.num, th.num { text-align: right; }
+
+.rank-row { display: grid; grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 4px 0; }
+.rank-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rank-track { height: 10px; display: flex; align-items: center; }
+.rank-bar { height: 10px; background: var(--s1); border-radius: 0 4px 4px 0; min-width: 3px; }
+.rank-val { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; min-width: 3.2em; text-align: right; }
+.rank-row:hover .rank-name { color: #fff; }
+.rank-row:hover .rank-bar { filter: brightness(1.15); }
+.empty { color: var(--faint); font-size: 13px; padding: 18px 0; text-align: center; margin: 0; }
+
+.sqlbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+.sqlbar select { flex: 1 1 260px; min-width: 0; max-width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; color: var(--text); outline: none; }
+.sqlbar select:focus, #sqlInput:focus { border-color: var(--accent); }
+#sqlInput { width: 100%; min-height: 112px; resize: vertical; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font: 13px/1.55 ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace; outline: none; tab-size: 2; }
+#sqlInput::placeholder { color: var(--faint); }
+.sql-meta { color: var(--muted); font-size: 12px; margin: 8px 0 6px; min-height: 18px; }
+.sql-meta.err { color: #f18a59; white-space: pre-wrap; }
+.sql-meta.warn { color: #fbb315; }
+#sqlResult td.cell-null { color: var(--faint); font-style: italic; }
+#sqlResult td.cell-num { text-align: right; }
+.btn[disabled], #sqlInput[disabled], .sqlbar select[disabled] { opacity: .5; cursor: not-allowed; }
+
+.hours { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; align-items: end; height: 120px; padding-top: 4px; }
+.hours .hcol { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+.hours .hbar { background: var(--s1); border-radius: 3px 3px 0 0; min-height: 2px; }
+.hours .hbar.zero { background: var(--border); }
+.hours-x { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; color: var(--faint); font-size: 11px; margin-top: 4px; }
+.hours-x span { text-align: center; }
+
+.dist { display: flex; flex-direction: column; gap: 8px; }
+.dist-row { display: grid; grid-template-columns: 5.5em minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+.dist-row .val { color: var(--muted); font-size: 12px; min-width: 5em; text-align: right; font-variant-numeric: tabular-nums; }
+
+footer.foot { color: var(--faint); font-size: 12px; margin-top: 18px; text-align: center; }
+@media (max-width: 980px) {
+  .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .g-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .wrap { padding: 16px 12px 48px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g-2, .g-3 { grid-template-columns: minmax(0, 1fr); }
+  .kpi .v { font-size: 24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate" hidden>
+  <form class="gate-card" id="gateForm">
+    <h1>访问统计后台</h1>
+    <p>输入后台密码（部署时设置的环境变量 ADMIN_TOKEN）。</p>
+    <div class="gate-row">
+      <input type="password" id="tokenInput" placeholder="后台密码" autocomplete="current-password" autofocus>
+      <button class="btn primary" type="submit">进入</button>
+    </div>
+    <p class="gate-err" id="gateErr"></p>
+  </form>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <header class="top">
+    <h1><span class="dot"></span>复联5知识图谱 · 访问统计</h1>
+    <span class="top-meta" id="topMeta"></span>
+    <div class="top-right">
+      <div class="seg" id="rangeSeg" role="group" aria-label="时间范围">
+        <button type="button" data-days="7" aria-pressed="false">近 7 天</button>
+        <button type="button" data-days="30" aria-pressed="true">近 30 天</button>
+        <button type="button" data-days="90" aria-pressed="false">近 90 天</button>
+      </div>
+      <button class="btn" type="button" id="btnRefresh">刷新</button>
+      <button class="btn" type="button" id="btnLogout" title="清除本机保存的密码">退出</button>
+    </div>
+  </header>
+
+  <section class="kpis" id="kpis" aria-label="核心指标"></section>
+
+  <section class="card" style="margin-bottom:12px">
+    <div class="card-head"><h2>每日访问趋势</h2><p class="sub" id="trendSub"></p></div>
+    <div class="legend"><span><i class="sw-bar"></i>浏览量 PV（柱）</span><span><i class="sw-line"></i>访客数 UV（线）</span></div>
+    <div class="trend-wrap" id="trend"></div>
+    <details class="tbl"><summary>查看数据表</summary><div class="tbl-scroll" id="trendTable"></div></details>
+  </section>
+
+  <div class="grid g-2">
+    <section class="card"><h2>停留时长分布</h2><p class="sub">按会话统计，从打开页面到离开或切走的时间</p><div class="dist" id="dist"></div></section>
+    <section class="card"><h2>访问时段（0-23 时）</h2><p class="sub">会话开始时间，北京时间</p><div class="hours" id="hours"></div><div class="hours-x" id="hoursX"></div></section>
+  </div>
+
+  <div class="grid g-2">
+    <section class="card"><h2>被点开的人物 Top 15</h2><p class="sub">点节点打开档案抽屉的次数</p><div id="topNodes"></div></section>
+    <section class="card"><h2>被点开的关系 Top 15</h2><p class="sub">点连线打开关系详情的次数</p><div id="topEdges"></div></section>
+  </div>
+
+  <div class="grid g-3">
+    <section class="card"><h2>搜索词 Top 15</h2><p class="sub">搜完并点开了结果的搜索</p><div id="topSearches"></div></section>
+    <section class="card"><h2>筛选条件使用</h2><p class="sub">在筛选面板里被点选的选项</p><div id="topFilters"></div></section>
+    <section class="card"><h2>设备与来源</h2><p class="sub">按会话统计</p><div id="devices" style="margin-bottom:14px"></div><div id="referrers"></div></section>
+  </div>
+
+  <section class="card">
+    <div class="card-head"><h2>最近访问</h2><p class="sub">最新 40 个会话</p></div>
+    <div class="tbl-scroll" id="recent"></div>
+  </section>
+
+  <section class="card" id="sqlCard" style="margin-top:12px">
+    <div class="card-head"><h2>在线 SQL 取数</h2><p class="sub" id="sqlSub">只读账号执行：单条 SELECT / WITH，5 秒超时，最多 500 行</p></div>
+    <div class="sqlbar">
+      <select id="sqlSample" aria-label="查询模板"><option value="">从模板选择（queries.sql）…</option></select>
+      <button class="btn primary" type="button" id="sqlRun">运行查询（Ctrl+Enter）</button>
+      <button class="btn" type="button" id="sqlClear">清空</button>
+    </div>
+    <textarea id="sqlInput" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL 输入框" placeholder="SELECT event_type, count(*) AS 次数 FROM analytics.events GROUP BY event_type ORDER BY 次数 DESC"></textarea>
+    <div class="sql-meta" id="sqlMeta" role="status" aria-live="polite"></div>
+    <div class="tbl-scroll" id="sqlResult"></div>
+  </section>
+
+  <footer class="foot" id="foot"></footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var TOKEN_KEY = 'a5_admin_token';
+  var gate = document.getElementById('gate');
+  var app = document.getElementById('app');
+  var gateForm = document.getElementById('gateForm');
+  var gateErr = document.getElementById('gateErr');
+  var tokenInput = document.getElementById('tokenInput');
+  var state = { token: '', days: 30, data: null, timer: null, sqlEnabled: false, samplesLoaded: false, sqlBusy: false };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmtNum(n) { return Number(n || 0).toLocaleString('zh-CN'); }
+  function fmtDur(ms) {
+    ms = Math.max(0, Number(ms) || 0);
+    var s = Math.round(ms / 1000);
+    if (s < 60) return s + ' 秒';
+    var m = Math.floor(s / 60), r = s % 60;
+    if (m < 60) return m + ' 分 ' + (r < 10 ? '0' : '') + r + ' 秒';
+    var h = Math.floor(m / 60);
+    return h + ' 小时 ' + (m % 60) + ' 分';
+  }
+  function fmtPct(x) { return (x * 100).toFixed(x && x < 0.01 ? 1 : 0) + '%'; }
+  function fmtClock(ts) {
+    var d = new Date(ts * 1000);
+    function p(n) { return n < 10 ? '0' + n : '' + n; }
+    return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+
+  // ---------------- auth
+  function readToken() {
+    var t = '';
+    try { t = localStorage.getItem(TOKEN_KEY) || ''; } catch (e) {}
+    return t;
+  }
+  function showGate(msg) {
+    if (state.timer) { clearInterval(state.timer); state.timer = null; }
+    app.hidden = true;
+    gate.hidden = false;
+    gateErr.textContent = msg || '';
+    tokenInput.focus();
+  }
+  function showApp() { gate.hidden = true; app.hidden = false; }
+
+  gateForm.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var t = tokenInput.value.trim();
+    if (!t) return;
+    state.token = t;
+    try { localStorage.setItem(TOKEN_KEY, t); } catch (e) {}
+    load({ fromForm: true });
+  });
+  $('btnLogout').addEventListener('click', function () {
+    try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+    loadSeq++;
+    state.token = '';
+    state.data = null;
+    state.sqlBusy = false;
+    state.samplesLoaded = false;
+    $('sqlInput').value = '';
+    $('sqlResult').innerHTML = '';
+    setSqlMeta('', '');
+    var sel = $('sqlSample');
+    while (sel.options.length > 1) sel.remove(1);
+    sel._items = [];
+    tokenInput.value = '';
+    showGate('');
+  });
+  updateSqlUi();
+  $('btnRefresh').addEventListener('click', function () { load(); });
+  $('rangeSeg').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-days]');
+    if (!b) return;
+    state.days = Number(b.dataset.days);
+    Array.prototype.forEach.call($('rangeSeg').children, function (x) {
+      x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+    });
+    load();
+  });
+
+  // ---------------- data
+  var loadSeq = 0;
+  function load(opts) {
+    if (!state.token) { showGate(''); return; }
+    var fromForm = !!(opts && opts.fromForm);
+    var seq = ++loadSeq;
+    var tokAtStart = state.token;
+    fetch('/api/stats?days=' + state.days, { headers: { Authorization: 'Bearer ' + state.token }, cache: 'no-store' })
+      .then(function (r) {
+        if (r.status === 401) { var e = new Error('unauthorized'); e.code = 401; throw e; }
+        if (r.status === 429) { var e2 = new Error('too many attempts'); e2.code = 429; throw e2; }
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        if (seq !== loadSeq || state.token !== tokAtStart) return; // 已退出或又发了新请求，丢弃过期响应
+        state.data = data;
+        showApp();
+        render(data);
+        if (!state.timer) state.timer = setInterval(function () { if (!document.hidden) load(); }, 60000);
+      })
+      .catch(function (err) {
+        if (seq !== loadSeq || state.token !== tokAtStart) return;
+        if (err && (err.code === 401 || err.code === 429)) {
+          try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+          state.token = '';
+          if (err.code === 429) showGate('密码输错次数太多，暂时锁定，请约 5 分钟后再试。');
+          else if (fromForm) showGate('密码不对，请重新输入。');
+          else showGate('登录已失效，请重新输入密码。');
+        } else if (app.hidden) {
+          var msg = err && err.message ? err.message : '网络错误';
+          if (state.token) {
+            // 本机存着密码但网络/服务暂时不通：留着密码，过 8 秒自动重试
+            showGate('加载失败：' + msg + '，8 秒后自动重试…');
+            window.setTimeout(function () {
+              if (state.token && app.hidden && !gate.hidden) load();
+            }, 8000);
+          } else {
+            showGate('加载失败：' + msg);
+          }
+        } else {
+          $('topMeta').textContent = '刷新失败，稍后会自动重试';
+        }
+      });
+  }
+
+  function render(data) {
+    var t = data.totals, at = data.allTime;
+    $('topMeta').textContent = (data.rangeStart ? data.rangeStart + ' 至今' : '') + ' · 更新于 ' + fmtClock(data.generatedAt);
+    renderKpis(t, at);
+    renderTrend(data.daily);
+    renderDist(data.durations, t.sessions);
+    renderHours(data.hourly);
+    renderRank($('topNodes'), data.topNodes, function (it) { return it.name || it.value; });
+    renderRank($('topEdges'), data.topEdges, function (it) { return it.name || it.value; });
+    renderRank($('topSearches'), data.topSearches, function (it) { return it.name || '(空)'; });
+    renderRank($('topFilters'), data.topFilters, function (it) { return it.name || it.value; });
+    renderSplit($('devices'), data.devices, t.sessions, '设备');
+    renderSplit($('referrers'), data.referrers, t.sessions, '来源');
+    renderRecent(data.recent);
+    $('foot').textContent = '累计：' + fmtNum(at.pv) + ' 次浏览 · ' + fmtNum(at.uv) + ' 位访客 · ' + fmtNum(at.sessions) + ' 个会话' +
+      (at.since ? '（自 ' + at.since + ' 起）' : '') + ' · 数据每 60 秒自动刷新';
+    state.sqlEnabled = !!data.sqlConsole;
+    updateSqlUi();
+    if (state.sqlEnabled && !state.samplesLoaded) loadSqlSamples();
+  }
+
+  function renderKpis(t, at) {
+    var items = [
+      { k: '浏览量 PV', v: fmtNum(t.pv), s: '累计 ' + fmtNum(at.pv) + ' 次' },
+      { k: '访客数 UV', v: fmtNum(t.uv), s: '按浏览器去重' },
+      { k: '会话数', v: fmtNum(t.sessions), s: '30 分钟内算同一次' },
+      { k: '平均停留', v: fmtDur(t.avgDur), s: '每次会话（含秒退）' },
+      { k: '中位停留', v: fmtDur(t.medianDur), s: '一半人停留不超过这个' },
+      { k: '10 秒内离开', v: fmtPct(t.bounceRate), s: '共 ' + Math.round((t.bounceRate || 0) * t.sessions) + ' 个会话' }
+    ];
+    $('kpis').innerHTML = items.map(function (it) {
+      return '<div class="kpi"><div class="k">' + esc(it.k) + '</div><div class="v">' + esc(it.v) + '</div><div class="s">' + esc(it.s) + '</div></div>';
+    }).join('');
+  }
+
+  // ---------------- trend chart (SVG bars = PV, line = UV, one shared y axis)
+  function niceStep(v) {
+    if (v <= 0) return 1;
+    var rough = v / 4;
+    var mag = Math.pow(10, Math.floor(Math.log(rough) / Math.LN10));
+    var norm = rough / mag;
+    var step = norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10;
+    return step * mag;
+  }
+  function renderTrend(daily) {
+    var box = $('trend');
+    box.innerHTML = '';
+    var totalPv = 0;
+    daily.forEach(function (d) { totalPv += d.pv; });
+    if (!daily.length) return;
+    $('trendSub').textContent = '合计 ' + fmtNum(totalPv) + ' 次浏览';
+
+    // table view (always built, even with zero data)
+    var rows = daily.slice().reverse().map(function (d) {
+      return '<tr><td>' + esc(d.day) + '</td><td class="num">' + d.pv + '</td><td class="num">' + d.uv +
+        '</td><td class="num">' + d.sessions + '</td><td class="num">' + fmtDur(d.avgDur) + '</td></tr>';
+    }).join('');
+    $('trendTable').innerHTML = '<table><thead><tr><th>日期</th><th class="num">浏览量</th><th class="num">访客数</th><th class="num">会话数</th><th class="num">平均停留</th></tr></thead><tbody>' + rows + '</tbody></table>';
+
+    if (totalPv === 0) {
+      box.innerHTML = '<p class="empty">这段时间还没有访问记录。把网址发给别人，打开一次就会出现在这里。</p>';
+      return;
+    }
+
+    var W = Math.max(300, box.clientWidth);
+    var H = 250;
+    var m = { l: 42, r: 14, t: 14, b: 26 };
+    var iw = W - m.l - m.r, ih = H - m.t - m.b;
+    var maxV = 0;
+    daily.forEach(function (d) { if (d.pv > maxV) maxV = d.pv; if (d.uv > maxV) maxV = d.uv; });
+    var step = niceStep(Math.max(4, maxV));
+    var yMax = Math.ceil(Math.max(4, maxV) / step) * step;
+    var n = daily.length;
+    var band = iw / n;
+    var barW = Math.max(2, Math.min(18, band * 0.55));
+    function x(i) { return m.l + band * i + band / 2; }
+    function y(v) { return m.t + ih - (v / yMax) * ih; }
+
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="每日访问趋势：柱为浏览量，线为访客数">';
+    for (var gv = 0; gv <= yMax + 1e-9; gv += step) {
+      var gy = y(gv);
+      s += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + gy.toFixed(1) + '" y2="' + gy.toFixed(1) + '" stroke="' + (gv === 0 ? '#343c4d' : '#1f2532') + '" stroke-width="1"/>';
+      s += '<text x="' + (m.l - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end" fill="#98a3b8" font-size="11">' + gv + '</text>';
+    }
+    daily.forEach(function (d, i) {
+      if (!d.pv) return;
+      var top = y(d.pv), h = m.t + ih - top;
+      s += '<rect x="' + (x(i) - barW / 2).toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="' + Math.min(3, barW / 2).toFixed(1) + '" fill="#338ced"/>';
+    });
+    var path = '';
+    daily.forEach(function (d, i) {
+      path += (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(d.uv).toFixed(1) + ' ';
+    });
+    s += '<path d="' + path + '" fill="none" stroke="#e76624" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+    var labelEvery = Math.max(1, Math.ceil(n / 7));
+    daily.forEach(function (d, i) {
+      if (i % labelEvery !== 0 && i !== n - 1) return;
+      if (i === n - 1 && i % labelEvery !== 0 && (n - 1) % labelEvery < labelEvery * 0.5) return;
+      s += '<text x="' + x(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" fill="#98a3b8" font-size="11">' + d.day.slice(5) + '</text>';
+    });
+    s += '<line id="trendCross" x1="0" x2="0" y1="' + m.t + '" y2="' + (m.t + ih) + '" stroke="#6b7689" stroke-width="1" stroke-dasharray="3 3" visibility="hidden"/>';
+    s += '<circle id="trendDot" r="4" fill="#e76624" stroke="#141821" stroke-width="2" visibility="hidden"/>';
+    s += '<rect id="trendHit" x="' + m.l + '" y="' + m.t + '" width="' + iw + '" height="' + ih + '" fill="transparent" style="cursor:crosshair"/>';
+    s += '</svg><div class="tip" id="trendTip" hidden></div>';
+    box.innerHTML = s;
+
+    var svg = box.querySelector('svg');
+    var tip = $('trendTip');
+    var cross = $('trendCross');
+    var dot = $('trendDot');
+    var hit = $('trendHit');
+    function hide() {
+      tip.hidden = true;
+      cross.setAttribute('visibility', 'hidden');
+      dot.setAttribute('visibility', 'hidden');
+    }
+    hit.addEventListener('pointermove', function (ev) {
+      var r = svg.getBoundingClientRect();
+      var px = (ev.clientX - r.left) * (W / r.width);
+      var i = Math.floor((px - m.l) / band);
+      if (i < 0 || i >= n) { hide(); return; }
+      var d = daily[i];
+      cross.setAttribute('x1', x(i).toFixed(1));
+      cross.setAttribute('x2', x(i).toFixed(1));
+      cross.setAttribute('visibility', 'visible');
+      dot.setAttribute('cx', x(i).toFixed(1));
+      dot.setAttribute('cy', y(d.uv).toFixed(1));
+      dot.setAttribute('visibility', 'visible');
+      tip.innerHTML = '<b>' + esc(d.day) + '</b>' +
+        '<span>浏览量 </span><em>' + d.pv + '</em><br>' +
+        '<span>访客数 </span><em>' + d.uv + '</em><br>' +
+        '<span>会话数 </span><em>' + d.sessions + '</em><br>' +
+        '<span>平均停留 </span><em>' + esc(fmtDur(d.avgDur)) + '</em>';
+      tip.hidden = false;
+      var scale = r.width / W;
+      var left = x(i) * scale + 14;
+      if (left + tip.offsetWidth > box.clientWidth) left = x(i) * scale - tip.offsetWidth - 14;
+      var top = y(d.uv) * scale - 10;
+      if (top + tip.offsetHeight > box.clientHeight) top = y(d.uv) * scale - tip.offsetHeight + 10;
+      tip.style.left = Math.max(0, left) + 'px';
+      tip.style.top = Math.max(0, top) + 'px';
+    });
+    hit.addEventListener('pointerleave', hide);
+  }
+
+  // ---------------- rankings / splits
+  function renderRank(box, items, labelFn) {
+    if (!items || !items.length) { box.innerHTML = '<p class="empty">暂无数据</p>'; return; }
+    var max = items[0].count || 1;
+    box.innerHTML = items.map(function (it) {
+      var pct = Math.max(2, (it.count / max) * 100);
+      var label = labelFn(it);
+      return '<div class="rank-row" title="' + esc(label) + '：' + it.count + ' 次">' +
+        '<span class="rank-name">' + esc(label) + '</span>' +
+        '<div class="rank-track"><div class="rank-bar" style="width:' + pct.toFixed(1) + '%"></div></div>' +
+        '<span class="rank-val">' + fmtNum(it.count) + '</span></div>';
+    }).join('');
+  }
+  function renderSplit(box, items, total, label) {
+    if (!items || !items.length) { box.innerHTML = '<p class="empty">暂无数据</p>'; return; }
+    box.innerHTML = items.map(function (it) {
+      var share = total ? it.count / total : 0;
+      return '<div class="rank-row"><span class="rank-name" title="' + esc(it.name) + '">' + esc(it.name) + '</span>' +
+        '<div class="rank-track"><div class="rank-bar" style="width:' + Math.max(2, share * 100).toFixed(1) + '%"></div></div>' +
+        '<span class="rank-val">' + fmtNum(it.count) + ' · ' + fmtPct(share) + '</span></div>';
+    }).join('');
+  }
+  function renderDist(items, total) {
+    var box = $('dist');
+    if (!total) { box.innerHTML = '<p class="empty">暂无数据</p>'; return; }
+    var max = Math.max.apply(null, items.map(function (x) { return x.count; }).concat([1]));
+    box.innerHTML = items.map(function (it) {
+      var share = total ? it.count / total : 0;
+      var pct = Math.max(it.count ? 2 : 0, (it.count / max) * 100);
+      return '<div class="dist-row" title="' + esc(it.name) + '：' + it.count + ' 个会话">' +
+        '<span>' + esc(it.name) + '</span>' +
+        '<div class="rank-track"><div class="rank-bar" style="width:' + pct.toFixed(1) + '%;background:' + (it.count ? '#338ced' : '#242b3a') + '"></div></div>' +
+        '<span class="val">' + it.count + ' · ' + fmtPct(share) + '</span></div>';
+    }).join('');
+  }
+  function renderHours(hourly) {
+    var max = Math.max.apply(null, hourly.concat([1]));
+    $('hours').innerHTML = hourly.map(function (c, h) {
+      var pct = c ? Math.max(4, (c / max) * 100) : 0;
+      return '<div class="hcol" title="' + h + ' 时：' + c + ' 个会话"><div class="hbar' + (c ? '' : ' zero') + '" style="height:' + (c ? pct.toFixed(1) : 2) + '%"></div></div>';
+    }).join('');
+    $('hoursX').innerHTML = hourly.map(function (_, h) {
+      return '<span>' + (h % 6 === 0 ? h : '') + '</span>';
+    }).join('');
+  }
+  function renderRecent(rows) {
+    var box = $('recent');
+    if (!rows || !rows.length) { box.innerHTML = '<p class="empty">暂无数据</p>'; return; }
+    var body = rows.map(function (r) {
+      return '<tr><td>' + esc(r.time) + '</td><td class="num">' + esc(fmtDur(r.dur)) + '</td><td class="num">' + r.pv +
+        '</td><td>' + esc(r.device) + '</td><td>' + esc(r.referrer) + '</td><td>' + esc(r.entry) + '</td></tr>';
+    }).join('');
+    box.innerHTML = '<table><thead><tr><th>进入时间</th><th class="num">停留</th><th class="num">浏览</th><th>设备</th><th>来源</th><th>入口</th></tr></thead><tbody>' + body + '</tbody></table>';
+  }
+
+  // ---------------- online SQL workbench (read-only gateway)
+  function updateSqlUi() {
+    var on = state.sqlEnabled;
+    $('sqlInput').disabled = !on;
+    $('sqlRun').disabled = !on || state.sqlBusy;
+    $('sqlSample').disabled = !on;
+    $('sqlSub').textContent = on
+      ? '只读账号执行：单条 SELECT / WITH，5 秒超时，最多 500 行'
+      : '在线取数未开启：服务端没有配置只读数据库账号（ANALYST_DATABASE_URL），埋点统计不受影响';
+  }
+  function loadSqlSamples() {
+    fetch('/api/sql/samples', { headers: { Authorization: 'Bearer ' + state.token }, cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return;
+        state.samplesLoaded = true;
+        var sel = $('sqlSample');
+        (d.samples || []).forEach(function (s, i) {
+          var o = document.createElement('option');
+          o.value = String(i);
+          o.textContent = s.title;
+          sel.appendChild(o);
+        });
+        sel.dataset.count = String((d.samples || []).length);
+        sel._items = d.samples || [];
+      })
+      .catch(function () {});
+  }
+  function setSqlMeta(text, cls) {
+    var m = $('sqlMeta');
+    m.textContent = text || '';
+    m.className = 'sql-meta' + (cls ? ' ' + cls : '');
+  }
+  function renderSqlResult(res) {
+    var cols = res.columns || [], rows = res.rows || [];
+    var notes = [];
+    if (res.truncated) notes.push('只取了前 ' + rows.length + ' 行（还有更多，结果被截断；加聚合或 LIMIT 收窄）');
+    setSqlMeta('返回 ' + fmtNum(res.rowCount != null ? res.rowCount : rows.length) + ' 行 · 耗时 ' + (res.elapsedMs || 0) + ' ms' +
+      (notes.length ? ' · ' + notes.join(' · ') : ''), notes.length ? 'warn' : '');
+    if (!cols.length) { $('sqlResult').innerHTML = '<p class="empty">语句没有返回结果集</p>'; return; }
+    var numeric = cols.map(function (_, i) {
+      var vals = rows.map(function (r) { return r[i]; }).filter(function (v) { return v !== null && v !== undefined; });
+      return vals.length > 0 && vals.every(function (v) { return typeof v === 'number'; });
+    });
+    function cell(v, i) {
+      if (v === null || v === undefined) return '<td class="cell-null">NULL</td>';
+      var text = (typeof v === 'object') ? JSON.stringify(v) : String(v);
+      return '<td' + (numeric[i] ? ' class="cell-num"' : '') + '>' + esc(text) + '</td>';
+    }
+    var head = '<tr>' + cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr>';
+    var body = rows.map(function (r) {
+      return '<tr>' + cols.map(function (_, i) { return cell(r[i], i); }).join('') + '</tr>';
+    }).join('');
+    if (!rows.length) body = '<tr><td colspan="' + cols.length + '" class="empty" style="text-align:center">查询成功，但没有符合条件的数据（0 行）</td></tr>';
+    $('sqlResult').innerHTML = '<table><thead>' + head + '</thead><tbody>' + body + '</tbody></table>';
+  }
+  function runSql() {
+    if (state.sqlBusy) return;
+    if (!state.sqlEnabled) { setSqlMeta('在线取数未开启（服务端没配只读账号）', 'err'); return; }
+    var sql = $('sqlInput').value.trim();
+    if (!sql) { setSqlMeta('先写一条 SQL，或从上面的模板里选一条', 'err'); return; }
+    state.sqlBusy = true;
+    updateSqlUi();
+    $('sqlRun').textContent = '运行中…';
+    setSqlMeta('正在执行…', '');
+    var tokAtStart = state.token;
+    fetch('/api/query', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + state.token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sql: sql, max_rows: 500 }),
+      cache: 'no-store'
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) { return { status: r.status, data: d }; });
+    }).then(function (res) {
+      if (state.token !== tokAtStart) return;
+      if (res.status === 200) {
+        if (!res.data || !Array.isArray(res.data.columns)) {
+          setSqlMeta('✗ 服务端返回的内容无法解析（可能是网关错误），请稍后再试', 'err');
+          $('sqlResult').innerHTML = '';
+          return;
+        }
+        renderSqlResult(res.data);
+        return;
+      }
+      if (res.status === 401) {
+        try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+        state.token = '';
+        showGate('登录已失效，请重新输入密码。');
+        return;
+      }
+      var msg = (res.data && res.data.message) || (res.data && res.data.error) || ('HTTP ' + res.status);
+      if (res.status === 429) msg = '请求太频繁或该 IP 被暂时锁定，稍后再试';
+      setSqlMeta('✗ ' + msg, 'err');
+      $('sqlResult').innerHTML = '';
+    }).catch(function (err) {
+      if (state.token !== tokAtStart) return;
+      setSqlMeta('✗ 网络错误：' + (err && err.message ? err.message : '请求失败') + '，请稍后重试', 'err');
+    }).then(function () {
+      state.sqlBusy = false;
+      $('sqlRun').textContent = '运行查询（Ctrl+Enter）';
+      updateSqlUi();
+    });
+  }
+  $('sqlRun').addEventListener('click', runSql);
+  $('sqlClear').addEventListener('click', function () {
+    $('sqlInput').value = '';
+    $('sqlResult').innerHTML = '';
+    setSqlMeta('', '');
+    $('sqlInput').focus();
+  });
+  $('sqlSample').addEventListener('change', function () {
+    var sel = $('sqlSample');
+    var items = sel._items || [];
+    var it = items[Number(sel.value)];
+    if (sel.value !== '' && it) {
+      $('sqlInput').value = it.sql;
+      $('sqlInput').focus();
+    }
+    sel.value = '';
+  });
+  $('sqlInput').addEventListener('keydown', function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && ev.key === 'Enter') { ev.preventDefault(); runSql(); }
+  });
+
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    if (!state.data) return;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      if (state.data) renderTrend(state.data.daily); // 150ms 内可能已经退出登录把 state.data 清空了
+    }, 150);
+  });
+
+  state.token = readToken();
+  if (state.token) { load(); } else { showGate(''); }
+})();
+</script>
+</body>
+</html>

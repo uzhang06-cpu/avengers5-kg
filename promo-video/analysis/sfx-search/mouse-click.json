@@ -1,0 +1,73 @@
+{
+  "provider": "freesound",
+  "query": "mouse click",
+  "license_policy": "cc0",
+  "ordering": "relevance; popularity is supporting evidence only",
+  "results": [
+    {
+      "id": "fs:534104",
+      "title": "mouse-click-double-00.flac",
+      "author": "pbimal",
+      "duration_seconds": 0.470295,
+      "preview_url": "https://cdn.freesound.org/previews/534/534104_11830391-hq.mp3",
+      "downloads": 8074,
+      "page_url": "https://freesound.org/people/pbimal/sounds/534104/",
+      "license_label": "Creative Commons 0",
+      "description": "Double click mouse button.",
+      "rating": 4.7,
+      "rating_count": 114
+    },
+    {
+      "id": "fs:687108",
+      "title": "Mouse 2 Button Long Click",
+      "author": "aphom000",
+      "duration_seconds": 1.32063,
+      "preview_url": "https://cdn.freesound.org/previews/687/687108_11545182-hq.mp3",
+      "downloads": 4323,
+      "page_url": "https://freesound.org/people/aphom000/sounds/687108/",
+      "license_label": "Creative Commons 0",
+      "description": "Audio of a mouse's right button being clicked for a bit of time.",
+      "rating": 4.8,
+      "rating_count": 63
+    },
+    {
+      "id": "fs:678248",
+      "title": "Mouse Click Sound.mp3",
+      "author": "Pixeliota",
+      "duration_seconds": 1.24188,
+      "preview_url": "https://cdn.freesound.org/previews/678/678248_7806746-hq.mp3",
+      "downloads": 29087,
+      "page_url": "https://freesound.org/people/Pixeliota/sounds/678248/",
+      "license_label": "Creative Commons 0",
+      "description": "Click Sounds From A Computer Mouse Use This Sound For Animations, Games, Videos... And Whatever You Like One Click Sound",
+      "rating": 4.7,
+      "rating_count": 652
+    },
+    {
+      "id": "fs:213004",
+      "title": "Mouse Click.wav",
+      "author": "abstraktgeneriert",
+      "duration_seconds": 2.32934,
+      "preview_url": "https://cdn.freesound.org/previews/213/213004_3610778-hq.mp3",
+      "downloads": 13897,
+      "page_url": "https://freesound.org/people/abstraktgeneriert/sounds/213004/",
+      "license_label": "Creative Commons 0",
+      "description": "Might be useful for mouse clicks of an operating system or web browser.",
+      "rating": 4.4,
+      "rating_count": 120
+    },
+    {
+      "id": "fs:746167",
+      "title": "Mouse Click",
+      "author": "100blacktak",
+      "duration_seconds": 0.341417,
+      "preview_url": "https://cdn.freesound.org/previews/746/746167_16172722-hq.mp3",
+      "downloads": 99,
+      "page_url": "https://freesound.org/people/100blacktak/sounds/746167/",
+      "license_label": "Creative Commons 0",
+      "description": "Mouse click, perfect for clicker games",
+      "rating": null,
+      "rating_count": null
+    }
+  ]
+}

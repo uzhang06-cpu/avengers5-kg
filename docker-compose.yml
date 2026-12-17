@@ -1,0 +1,37 @@
+# 本地用 Docker 复现生产方式：独立的 PostgreSQL + 应用容器
+#   docker compose up --build
+#   图谱 http://127.0.0.1:8080/   看板 http://127.0.0.1:8080/admin（密码 dev-admin-token-change-me）
+# 线上 Sealos 上 PostgreSQL 是单独部署的数据库应用，应用容器里不用起数据库；这个文件只给本地跑。
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: a5-local-pass
+      POSTGRES_DB: a5kg
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d a5kg"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    ports:
+      - "127.0.0.1:55432:5432"   # 只暴露给本机，想用 DBeaver / psql 直连时用
+
+  app:
+    build:
+      context: .
+      dockerfile: analytics/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ADMIN_TOKEN: dev-admin-token-change-me
+      DATABASE_URL: postgresql://postgres:a5-local-pass@db:5432/a5kg?sslmode=disable
+      ANALYST_DATABASE_URL: postgresql://a5_analyst:a5-analyst-pass@db:5432/a5kg?sslmode=disable
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:

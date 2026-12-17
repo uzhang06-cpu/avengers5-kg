@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>复联5 · 人物关系图谱 | 开画前大白话速通</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23090B10'/%3E%3Cpath d='M20 7.5l11.5 23h-5.2L20 17.2 13.7 30.5H8.5L20 7.5z' fill='%23F59E0B'/%3E%3C/svg%3E">
+<meta name="description" content="《复仇者联盟5：毁灭之日》开画前速通：35 位核心人物、86 段关系，按初代复仇者、现役复仇者、新复仇者、X战警、神奇四侠等 11 个阵营整理，每人标明初登场电影、生死状态和《复联5》官宣情况。">
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <canvas id="starfield"></canvas>
+  <div class="bg-grid"></div>
+  <div class="bg-glow glow-a"></div>
+  <div class="bg-glow glow-b"></div>
+  <div class="bg-glow glow-c"></div>
+  <div class="bg-grain"></div>
+  <div class="bg-vignette"></div>
+</div>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-row">
+    <div class="brand glass" aria-label="复联5 人物关系图谱">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="16.5" stroke="url(#brandGrad)" stroke-width="1.3" stroke-dasharray="2.5 4.5" opacity=".8"/>
+          <path d="M20 7.5l11.5 23h-5.2L20 17.2 13.7 30.5H8.5L20 7.5z" fill="url(#brandGrad)"/>
+          <circle cx="20" cy="21.5" r="2.1" fill="#090B10" stroke="#FDE68A" stroke-width="1"/>
+          <defs>
+            <linearGradient id="brandGrad" x1="7" y1="6" x2="33" y2="34" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FDE68A"/><stop offset=".5" stop-color="#F59E0B"/><stop offset="1" stop-color="#EF4444"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-eyebrow">AVENGERS: DOOMSDAY · 开画前速通</span>
+        <span class="brand-title">复联5 人物关系图谱</span>
+      </span>
+    </div>
+
+    <div class="search-wrap" id="searchWrap">
+      <div class="search-pill glass" id="searchPill">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>
+        </svg>
+        <input id="searchInput" type="text" inputmode="search" enterkeyhint="search" placeholder="搜人物、绰号、演员或电影…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list" aria-label="搜索人物、绰号、演员或电影">
+        <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索" hidden>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <div class="search-results glass-strong" id="searchResults" role="listbox" aria-label="搜索结果" hidden></div>
+    </div>
+
+    <div class="top-meta">
+      <div class="stats glass" id="stats" aria-live="polite" title="当前可见的人物与关系数量">
+        <span class="stats-dot" aria-hidden="true"></span>
+        <span id="statsText">35 人物 · 86 条关系</span>
+      </div>
+    </div>
+  </div>
+  <nav class="filter-rail glass" id="filterRail" aria-label="筛选入口与当前筛选条件"></nav>
+</header>
+
+<main class="stage" id="stage">
+  <svg id="graph" class="graph" role="application" aria-label="漫威复联5人物关系图。可用搜索框跳转人物，Tab 键聚焦人物节点，按回车打开详情。"></svg>
+
+  <div class="hint glass" id="hint" role="status">
+    <span class="hint-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.2 1.1 2V16h5v-.2c0-.8.4-1.5 1.1-2A6 6 0 0 0 12 3z"/>
+      </svg>
+    </span>
+    <span class="hint-text hint-desktop">点击人物或连线看内幕 · 点顶栏「筛选人物」按阵营/生死/初登场挑人 · 滚轮缩放 · 拖拽画布</span>
+    <span class="hint-text hint-touch">点人物、连线看内幕 · 「筛选人物」按条件挑人</span>
+    <span class="hint-dismiss" aria-hidden="true">知道了</span>
+  </div>
+
+  <div class="data-note">数据截至 2026.12.14 · 仅基于官方预告、主创访谈、片尾彩蛋与已上映作品，不含剧透 · 头像为公开宣传素材裁切，仅作影迷交流</div>
+
+  <div class="fatal glass-strong" id="fatal" hidden>
+    <div class="fatal-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.2"/></svg>
+    </div>
+    <h2>图谱没加载出来</h2>
+    <p>负责画线的 D3 脚本没能从 CDN 加载成功。请检查网络后重试；如果正在离线，请联网后再双击打开这个 HTML 文件。</p>
+    <button type="button" id="fatalRetry">重新加载</button>
+  </div>
+</main>
+
+<div class="controls glass" id="controls" role="group" aria-label="画布控制">
+  <button class="ctrl-btn" id="btnLegend" type="button" aria-label="展开图例说明" aria-expanded="false" title="图例说明 (L)">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18.5" cy="18" r="2.2"/>
+    </svg>
+    <span class="ctrl-tip">图例</span>
+  </button>
+  <span class="ctrl-divider" aria-hidden="true"></span>
+  <button class="ctrl-btn" id="btnZoomIn" type="button" aria-label="放大画布" title="放大 (+)">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    <span class="ctrl-tip">放大</span>
+  </button>
+  <button class="ctrl-btn" id="btnZoomOut" type="button" aria-label="缩小画布" title="缩小 (−)">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+    <span class="ctrl-tip">缩小</span>
+  </button>
+  <button class="ctrl-btn" id="btnReset" type="button" aria-label="复位画布与筛选" title="复位视图 (R)">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/>
+    </svg>
+    <span class="ctrl-tip">复位</span>
+  </button>
+</div>
+
+<section class="legend-panel glass-strong" id="legendPanel" aria-label="图例说明" hidden>
+  <div class="legend-head">
+    <div>
+      <div class="eyebrow">LEGEND</div>
+      <h3>图例说明</h3>
+    </div>
+    <button class="icon-btn" id="legendClose" type="button" aria-label="收起图例">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="legend-body" id="legendBody"></div>
+  <div class="legend-foot"><span class="legend-foot-desktop">这里只是说明，不参与筛选。要筛人，点顶栏的「筛选人物」（或按 F），按阵营、生死、初登场年代和《复联5》状态自由组合；生效的条件会显示在顶栏，点 × 就能单独去掉。连线颜色随两端阵营渐变，虚线流动方向大致表示关系从 A 指向 B。</span><span class="legend-foot-touch">这里只是说明，不参与筛选。要筛人，点顶栏的「筛选人物」，按阵营、生死、初登场年代和《复联5》状态自由组合。连线颜色随两端阵营渐变，虚线流动方向大致表示关系从 A 指向 B。</span></div>
+</section>
+
+<div class="filter-backdrop" id="filterBackdrop" hidden></div>
+<section class="filter-panel glass-strong" id="filterPanel" role="dialog" aria-modal="false" aria-labelledby="filterTitle" tabindex="-1" hidden>
+  <div class="fp-head">
+    <div>
+      <div class="eyebrow">FILTER</div>
+      <h3 id="filterTitle">筛选人物</h3>
+      <p>同一栏里多选是“或”，不同栏之间是“且”。</p>
+    </div>
+    <button class="icon-btn" id="filterClose" type="button" aria-label="关闭筛选">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="fp-scroll" id="filterScroll"></div>
+  <div class="fp-foot">
+    <span class="fp-result" id="filterResult" aria-live="polite">命中 35 / 35 人 · 86 条关系</span>
+    <div class="fp-actions">
+      <button class="fp-btn" id="filterClear" type="button">清空筛选</button>
+      <button class="fp-btn is-primary" id="filterDone" type="button">完成</button>
+    </div>
+  </div>
+</section>
+
+<div class="hover-card glass-strong" id="hoverCard" aria-hidden="true"></div>
+
+<aside class="drawer glass-strong" id="drawer" tabindex="-1" aria-hidden="true" aria-label="详情抽屉" inert>
+  <div class="drawer-accent" aria-hidden="true"></div>
+  <button class="drawer-grip" id="drawerGrip" type="button" aria-label="展开详情"><span aria-hidden="true"></span></button>
+  <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭详情 (Esc)" title="关闭 (Esc)">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <div class="drawer-scroll" id="drawerScroll">
+    <div id="drawerContent"></div>
+  </div>
+</aside>
+
+<div class="loader" id="loader" aria-live="polite">
+  <div class="loader-mark" aria-hidden="true"><span>A5</span></div>
+  <div class="loader-text">正在接入多元宇宙…</div>
+</div>
+
+<noscript>
+  <div class="noscript">这个知识图谱需要开启 JavaScript 才能运行。</div>
+</noscript>
+
+<script>
+/*__D3__*/
+</script>
+<script>
+/*__DATA__*/
+</script>
+<script>
+/*__APP__*/
+</script>
+</body>
+</html>

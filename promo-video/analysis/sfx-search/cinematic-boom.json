@@ -1,0 +1,73 @@
+{
+  "provider": "freesound",
+  "query": "cinematic boom",
+  "license_policy": "cc0",
+  "ordering": "relevance; popularity is supporting evidence only",
+  "results": [
+    {
+      "id": "fs:879272",
+      "title": "Low Thud",
+      "author": "Qvantor",
+      "duration_seconds": 0.526458,
+      "preview_url": "https://cdn.freesound.org/previews/879/879272_19512113-hq.mp3",
+      "downloads": 252,
+      "page_url": "https://freesound.org/people/Qvantor/sounds/879272/",
+      "license_label": "Creative Commons 0",
+      "description": "Low thud: a short dull thump on 49 Hz with a puff of brown noise, dark and dry, half a second. For falls, drops, heavy objects, UI and games. Open its preset in Chisper, a free browser synth, play it and tweak it to your needs: https://chisper.qvantor.org/?preset=8437ba51-188b-4fdd-b0a4-b8afd1b79755&amp;pack=cinematic-booms-trailer-hits",
+      "rating": 4.7,
+      "rating_count": 6
+    },
+    {
+      "id": "fs:648729",
+      "title": "Cinematic Woosh SFX-010.wav",
+      "author": "AudioPapkin",
+      "duration_seconds": 1.752,
+      "preview_url": "https://cdn.freesound.org/previews/648/648729_8698658-hq.mp3",
+      "downloads": 1220,
+      "page_url": "https://freesound.org/people/AudioPapkin/sounds/648729/",
+      "license_label": "Creative Commons 0",
+      "description": "Support me buy me coffee : https://buymeacoffee.com/audiopapkin Cinematic Woosh effect,is perfect for cinematic uses,video games. Effects recorded from the field. Recording gear-Zoom h6 and Microphone - RØDE NTG5 REAPER DAW - audio processing",
+      "rating": 4.9,
+      "rating_count": 9
+    },
+    {
+      "id": "fs:648732",
+      "title": "Cinematic Woosh SFX-011.wav",
+      "author": "AudioPapkin",
+      "duration_seconds": 2.30666,
+      "preview_url": "https://cdn.freesound.org/previews/648/648732_8698658-hq.mp3",
+      "downloads": 622,
+      "page_url": "https://freesound.org/people/AudioPapkin/sounds/648732/",
+      "license_label": "Creative Commons 0",
+      "description": "Support me buy me coffee : https://buymeacoffee.com/audiopapkin Cinematic Woosh effect,is perfect for cinematic uses,video games. Effects recorded from the field. Recording gear-Zoom h6 and Microphone - RØDE NTG5 REAPER DAW - audio processing",
+      "rating": 4.8,
+      "rating_count": 8
+    },
+    {
+      "id": "fs:882994",
+      "title": "Deep Boom Hit",
+      "author": "Ontrar-dd",
+      "duration_seconds": 1.76,
+      "preview_url": "https://cdn.freesound.org/previews/882/882994_19492772-hq.mp3",
+      "downloads": 179,
+      "page_url": "https://freesound.org/people/Ontrar-dd/sounds/882994/",
+      "license_label": "Creative Commons 0",
+      "description": "Deep Boom Hit, meant to be used in a trailer for example",
+      "rating": 4.7,
+      "rating_count": 6
+    },
+    {
+      "id": "fs:844653",
+      "title": "Cinematic Boom/Clap",
+      "author": "liminalareas",
+      "duration_seconds": 2.78639,
+      "preview_url": "https://cdn.freesound.org/previews/844/844653_17049358-hq.mp3",
+      "downloads": 257,
+      "page_url": "https://freesound.org/people/liminalareas/sounds/844653/",
+      "license_label": "Creative Commons 0",
+      "description": "Something I made a while back that I&#x27;ve been using in videos for a while. Figured I&#x27;d share. Although this is public domain, I&#x27;d really appreciate if you could show me what you use this for! My other sound got like 91 downloads and I&#x27;m extremely curious what people use my stuff for lol",
+      "rating": 4.4,
+      "rating_count": 10
+    }
+  ]
+}

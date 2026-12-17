@@ -1,0 +1,487 @@
+{
+  "FPS": 30,
+  "TOTAL": 900,
+  "SOURCE_BEAT0": 0.2532584099311014,
+  "BEAT_INT": 0.4838003547587633,
+  "OUTPUT_AUDIO_OFFSET_F": 1.28,
+  "BGM_START": 27,
+  "SHOTS": {
+    "open": {
+      "from": 0,
+      "duration": 94
+    },
+    "hero": {
+      "from": 94,
+      "duration": 116
+    },
+    "cardA": {
+      "from": 210,
+      "duration": 58
+    },
+    "overview": {
+      "from": 268,
+      "duration": 116
+    },
+    "search": {
+      "from": 384,
+      "duration": 116
+    },
+    "cardB": {
+      "from": 500,
+      "duration": 58
+    },
+    "filter": {
+      "from": 558,
+      "duration": 116
+    },
+    "edge": {
+      "from": 674,
+      "duration": 102
+    },
+    "outro": {
+      "from": 776,
+      "duration": 124
+    }
+  },
+  "TITLE_CARDS": {
+    "cardA": {
+      "eyebrow": "01 · 全景总览",
+      "line1": "35 位人物，86 段关系",
+      "line2": "谁跟谁有过节，*一张图*看清。"
+    },
+    "cardB": {
+      "eyebrow": "02 · 筛选人物",
+      "line1": "想只看 X 战警？",
+      "line2": "用「*筛选人物*」，按阵营挑人。"
+    }
+  },
+  "CAPTIONS": [
+    {
+      "id": "cap-overview",
+      "label": "字幕 · 11 个阵营",
+      "from": 296,
+      "duration": 88,
+      "text": "*11 个阵营*，按颜色分区，一眼看清谁跟谁一伙。",
+      "fontSize": 58
+    },
+    {
+      "id": "cap-search",
+      "label": "字幕 · 钢铁侠没复活",
+      "from": 424,
+      "duration": 76,
+      "text": "钢铁侠没复活。\n长着同一张脸的，是*毁灭博士*。",
+      "fontSize": 58
+    },
+    {
+      "id": "cap-filter",
+      "label": "字幕 · 选 X 战警",
+      "from": 589,
+      "duration": 85,
+      "text": "选「X战警」，全图只剩 *7 个人、13 条关系*。",
+      "fontSize": 58
+    },
+    {
+      "id": "cap-edge",
+      "label": "字幕 · 点开连线",
+      "from": 714,
+      "duration": 62,
+      "text": "点开连线，*大白话*讲清这段关系。",
+      "fontSize": 58
+    }
+  ],
+  "SFX": [
+    {
+      "from": 8,
+      "src": "sfx/fs-653910.mp3",
+      "volume": 0.5,
+      "durationInFrames": 12,
+      "label": "S0 品牌标落地 soft-hit"
+    },
+    {
+      "from": 27,
+      "src": "sfx/fs-879797.mp3",
+      "volume": 0.8,
+      "durationInFrames": 72,
+      "label": "S0 字标完成 / 「5」glint Shine Chime"
+    },
+    {
+      "from": 94,
+      "src": "sfx/fs-842480.mp3",
+      "volume": 0.9,
+      "durationInFrames": 10,
+      "label": "S1 舞台灯推闸 Switch"
+    },
+    {
+      "from": 97,
+      "src": "sfx/fs-812688.mp3",
+      "volume": 0.3,
+      "durationInFrames": 40,
+      "label": "S1 光池游走 Whoosh"
+    },
+    {
+      "from": 117,
+      "src": "sfx/fs-879272.mp3",
+      "volume": 0.5,
+      "durationInFrames": 18,
+      "label": "S1 光池锁定毁灭博士 Low Thud"
+    },
+    {
+      "from": 113,
+      "src": "sfx/fs-648729.mp3",
+      "volume": 0.46,
+      "durationInFrames": 52,
+      "label": "S1 3D 推近 Cinematic Woosh"
+    },
+    {
+      "from": 139,
+      "src": "sfx/fs-879797.mp3",
+      "volume": 0.8,
+      "durationInFrames": 60,
+      "label": "S1 轮廓光束第一圈 Shine Chime"
+    },
+    {
+      "from": 144,
+      "src": "sfx/fs-812682.mp3",
+      "volume": 0.26,
+      "durationInFrames": 40,
+      "label": "S1 注记浮起 Whoosh"
+    },
+    {
+      "from": 162,
+      "src": "sfx/fs-653910.mp3",
+      "volume": 0.4,
+      "durationInFrames": 12,
+      "label": "S1 马克笔高亮 soft-hit"
+    },
+    {
+      "from": 174,
+      "src": "sfx/fs-558238.mp3",
+      "volume": 0.5,
+      "durationInFrames": 60,
+      "label": "S1 主角节点归位 Impact"
+    },
+    {
+      "from": 207,
+      "src": "sfx/fs-632763.mp3",
+      "volume": 0.42,
+      "durationInFrames": 24,
+      "label": "字卡 A 入场 Transition Swoosh"
+    },
+    {
+      "from": 238,
+      "src": "sfx/fs-653910.mp3",
+      "volume": 0.32,
+      "durationInFrames": 12,
+      "label": "字卡 A 强调下划线 soft-hit"
+    },
+    {
+      "from": 267,
+      "src": "sfx/fs-879272.mp3",
+      "volume": 0.42,
+      "durationInFrames": 18,
+      "label": "S3 切入 X战警 特写 Low Thud"
+    },
+    {
+      "from": 277,
+      "src": "sfx/fs-648732.mp3",
+      "volume": 0.42,
+      "durationInFrames": 70,
+      "label": "S3 拉远看全图 Cinematic Woosh 011"
+    },
+    {
+      "from": 337,
+      "src": "sfx/fs-879797.mp3",
+      "volume": 0.85,
+      "durationInFrames": 60,
+      "label": "S3 全图落定 Shine Chime"
+    },
+    {
+      "from": 383,
+      "src": "sfx/fs-653910.mp3",
+      "volume": 0.4,
+      "durationInFrames": 12,
+      "label": "S4 切入 soft-hit"
+    },
+    {
+      "from": 386,
+      "src": "sfx/fs-812681.mp3",
+      "volume": 0.34,
+      "durationInFrames": 40,
+      "label": "S4 推近搜索框 Whoosh"
+    },
+    {
+      "from": 397,
+      "src": "sfx/fs-348239.mp3",
+      "volume": 0.6,
+      "durationInFrames": 12,
+      "label": "S4 打字「钢」MECH-KEYBOARD-01"
+    },
+    {
+      "from": 403,
+      "src": "sfx/fs-348238.mp3",
+      "volume": 0.52,
+      "durationInFrames": 12,
+      "label": "S4 打字「铁」MECH-KEYBOARD-02"
+    },
+    {
+      "from": 409,
+      "src": "sfx/fs-348239.mp3",
+      "volume": 0.52,
+      "durationInFrames": 12,
+      "label": "S4 打字「侠」MECH-KEYBOARD-01"
+    },
+    {
+      "from": 415,
+      "src": "sfx/fs-842480.mp3",
+      "volume": 1,
+      "durationInFrames": 10,
+      "label": "S4 结果行展开 Switch"
+    },
+    {
+      "from": 412,
+      "src": "sfx/fs-678248.mp3",
+      "volume": 0.34,
+      "durationInFrames": 24,
+      "label": "S4 点击结果行 Mouse Click"
+    },
+    {
+      "from": 426,
+      "src": "sfx/fs-632763.mp3",
+      "volume": 0.5,
+      "durationInFrames": 24,
+      "label": "S4 切换档案页 Transition Swoosh"
+    },
+    {
+      "from": 432,
+      "src": "sfx/fs-879797.mp3",
+      "volume": 0.85,
+      "durationInFrames": 60,
+      "label": "S4 档案抽屉滑入 Shine Chime"
+    },
+    {
+      "from": 458,
+      "src": "sfx/fs-812682.mp3",
+      "volume": 0.34,
+      "durationInFrames": 40,
+      "label": "S4 缓推档案 Whoosh"
+    },
+    {
+      "from": 484,
+      "src": "sfx/fs-428073.mp3",
+      "volume": 0.1,
+      "durationInFrames": 100,
+      "label": "字卡 B 音乐 drop 垫底 Sub Drop"
+    },
+    {
+      "from": 497,
+      "src": "sfx/fs-632763.mp3",
+      "volume": 0.44,
+      "durationInFrames": 24,
+      "label": "字卡 B 入场 Transition Swoosh"
+    },
+    {
+      "from": 525,
+      "src": "sfx/fs-653910.mp3",
+      "volume": 0.32,
+      "durationInFrames": 12,
+      "label": "字卡 B 强调下划线 soft-hit"
+    },
+    {
+      "from": 557,
+      "src": "sfx/fs-653910.mp3",
+      "volume": 0.42,
+      "durationInFrames": 12,
+      "label": "S5 切入 soft-hit"
+    },
+    {
+      "from": 550,
+      "src": "sfx/fs-678248.mp3",
+      "volume": 0.34,
+      "durationInFrames": 24,
+      "label": "S5 点击「筛选人物」Mouse Click"
+    },
+    {
+      "from": 565,
+      "src": "sfx/fs-632763.mp3",
+      "volume": 0.5,
+      "durationInFrames": 24,
+      "label": "S5 筛选面板展开 Transition Swoosh"
+    },
+    {
+      "from": 571,
+      "src": "sfx/fs-678248.mp3",
+      "volume": 0.34,
+      "durationInFrames": 24,
+      "label": "S5 点击「X战警」chip Mouse Click (b38)"
+    },
+    {
+      "from": 585,
+      "src": "sfx/fs-653910.mp3",
+      "volume": 0.42,
+      "durationInFrames": 12,
+      "label": "S5 chip 选中 soft-hit"
+    },
+    {
+      "from": 591,
+      "src": "sfx/fs-812688.mp3",
+      "volume": 0.5,
+      "durationInFrames": 40,
+      "label": "S5 镜头下移到命中数 Whoosh"
+    },
+    {
+      "from": 600,
+      "src": "sfx/fs-678248.mp3",
+      "volume": 0.34,
+      "durationInFrames": 24,
+      "label": "S5 点击「完成」Mouse Click (b40)"
+    },
+    {
+      "from": 604,
+      "src": "sfx/fs-648729.mp3",
+      "volume": 0.54,
+      "durationInFrames": 52,
+      "label": "S5 面板收起 / 拉回全图 Cinematic Woosh"
+    },
+    {
+      "from": 625,
+      "src": "sfx/fs-879797.mp3",
+      "volume": 0.85,
+      "durationInFrames": 60,
+      "label": "S5 7 人重排落定 Shine Chime (b41)"
+    },
+    {
+      "from": 673,
+      "src": "sfx/fs-879272.mp3",
+      "volume": 0.42,
+      "durationInFrames": 18,
+      "label": "S6 切入软肋特写 Low Thud"
+    },
+    {
+      "from": 673,
+      "src": "sfx/fs-812682.mp3",
+      "volume": 0.44,
+      "durationInFrames": 40,
+      "label": "S6 推近连线 Whoosh"
+    },
+    {
+      "from": 693,
+      "src": "sfx/fs-812688.mp3",
+      "volume": 0.46,
+      "durationInFrames": 40,
+      "label": "S6 光线画出 Whoosh"
+    },
+    {
+      "from": 695,
+      "src": "sfx/fs-879797.mp3",
+      "volume": 0.85,
+      "durationInFrames": 60,
+      "label": "S6 光线抵达洛基 Shine Chime"
+    },
+    {
+      "from": 694,
+      "src": "sfx/fs-678248.mp3",
+      "volume": 0.34,
+      "durationInFrames": 24,
+      "label": "S6 点击「冤种兄弟」标签 Mouse Click"
+    },
+    {
+      "from": 708,
+      "src": "sfx/fs-653910.mp3",
+      "volume": 0.4,
+      "durationInFrames": 12,
+      "label": "S6 标签点击 soft-hit"
+    },
+    {
+      "from": 707,
+      "src": "sfx/fs-632763.mp3",
+      "volume": 0.5,
+      "durationInFrames": 24,
+      "label": "S6 切换关系档案 Transition Swoosh"
+    },
+    {
+      "from": 709,
+      "src": "sfx/fs-879797.mp3",
+      "volume": 0.85,
+      "durationInFrames": 60,
+      "label": "S6 关系抽屉滑入 Shine Chime"
+    },
+    {
+      "from": 736,
+      "src": "sfx/fs-812681.mp3",
+      "volume": 0.44,
+      "durationInFrames": 40,
+      "label": "S6 缓推关系抽屉 Whoosh"
+    },
+    {
+      "from": 766,
+      "src": "sfx/fs-648729.mp3",
+      "volume": 0.5,
+      "durationInFrames": 52,
+      "label": "S7 合影元素四方飞入 Cinematic Woosh"
+    },
+    {
+      "from": 780,
+      "src": "sfx/fs-511865.mp3",
+      "volume": 0.42,
+      "durationInFrames": 108,
+      "label": "S7 riser→impact 字标落定 (b53)"
+    },
+    {
+      "from": 803,
+      "src": "sfx/fs-879272.mp3",
+      "volume": 0.38,
+      "durationInFrames": 18,
+      "label": "S7 落定低频垫层 Low Thud"
+    },
+    {
+      "from": 830,
+      "src": "sfx/fs-880771.mp3",
+      "volume": 0.9,
+      "durationInFrames": 68,
+      "label": "S7 金线收束 Sparkle Burst (b55)"
+    }
+  ],
+  "SOURCE_PEAK_LAG_F": {
+    "sfx/fs-653910.mp3": 0.45,
+    "sfx/fs-879272.mp3": 0.45,
+    "sfx/fs-842480.mp3": 0.15,
+    "sfx/fs-812688.mp3": 6.45,
+    "sfx/fs-648729.mp3": 19.05,
+    "sfx/fs-648732.mp3": 31.35,
+    "sfx/fs-812681.mp3": 4.95,
+    "sfx/fs-812682.mp3": 4.65,
+    "sfx/fs-511865.mp3": 24.15,
+    "sfx/fs-558238.mp3": 4.35,
+    "sfx/fs-879797.mp3": 6.15,
+    "sfx/fs-880771.mp3": 3.15,
+    "sfx/fs-348238.mp3": 0.45,
+    "sfx/fs-348239.mp3": 0.45,
+    "sfx/fs-678248.mp3": 14.55,
+    "sfx/fs-632763.mp3": 2.25,
+    "sfx/fs-428073.mp3": 14.85
+  },
+  "BGM_VOLUME": {
+    "quiet": 0.3,
+    "groove": 0.34,
+    "outro": 0.38
+  },
+  "beats": {
+    "0": 36,
+    "4": 94,
+    "8": 152,
+    "12": 210,
+    "16": 268,
+    "20": 326,
+    "24": 384,
+    "28": 442,
+    "32": 500,
+    "36": 558,
+    "40": 616,
+    "44": 674,
+    "47": 718,
+    "48": 733,
+    "51": 776,
+    "53": 805,
+    "55": 834
+  }
+}

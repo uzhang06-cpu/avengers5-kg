@@ -1,0 +1,73 @@
+{
+  "provider": "freesound",
+  "query": "soft thud",
+  "license_policy": "cc0",
+  "ordering": "relevance; popularity is supporting evidence only",
+  "results": [
+    {
+      "id": "fs:872227",
+      "title": "Soft Impact - Pillow Hit",
+      "author": "KoimeMatsuchiya",
+      "duration_seconds": 0.396146,
+      "preview_url": "https://cdn.freesound.org/previews/872/872227_19256798-hq.mp3",
+      "downloads": 357,
+      "page_url": "https://freesound.org/people/KoimeMatsuchiya/sounds/872227/",
+      "license_label": "Creative Commons 0",
+      "description": "A soft impact sound created by hitting a pillow. Recorded as a practical Foley sound effect. If you use this sound in your project, I&#x27;d be happy to hear about it! :)",
+      "rating": null,
+      "rating_count": null
+    },
+    {
+      "id": "fs:653910",
+      "title": "soft-hit.wav",
+      "author": "Krokulator",
+      "duration_seconds": 0.258322,
+      "preview_url": "https://cdn.freesound.org/previews/653/653910_13579627-hq.mp3",
+      "downloads": 585,
+      "page_url": "https://freesound.org/people/Krokulator/sounds/653910/",
+      "license_label": "Creative Commons 0",
+      "description": "A soft hit sound.",
+      "rating": 4.9,
+      "rating_count": 10
+    },
+    {
+      "id": "fs:443848",
+      "title": "68 Golpe Ardilla.wav",
+      "author": "checholio",
+      "duration_seconds": 0.497104,
+      "preview_url": "https://cdn.freesound.org/previews/443/443848_9184212-hq.mp3",
+      "downloads": 1035,
+      "page_url": "https://freesound.org/people/checholio/sounds/443848/",
+      "license_label": "Creative Commons 0",
+      "description": "hitting something soft and hairy",
+      "rating": 4.9,
+      "rating_count": 12
+    },
+    {
+      "id": "fs:336495",
+      "title": "LowHit_01.wav",
+      "author": "Faulkin",
+      "duration_seconds": 0.163129,
+      "preview_url": "https://cdn.freesound.org/previews/336/336495_5866833-hq.mp3",
+      "downloads": 1625,
+      "page_url": "https://freesound.org/people/Faulkin/sounds/336495/",
+      "license_label": "Creative Commons 0",
+      "description": "A short muffled thud.",
+      "rating": 4.3,
+      "rating_count": 18
+    },
+    {
+      "id": "fs:405705",
+      "title": "found matress hit.wav",
+      "author": "apinasaundi",
+      "duration_seconds": 1.0454,
+      "preview_url": "https://cdn.freesound.org/previews/405/405705_2469791-hq.mp3",
+      "downloads": 2098,
+      "page_url": "https://freesound.org/people/apinasaundi/sounds/405705/",
+      "license_label": "Creative Commons 0",
+      "description": "Hitting a mattress made a nice sound reminiscent of a low lo-fi kickdrum",
+      "rating": 4.4,
+      "rating_count": 19
+    }
+  ]
+}

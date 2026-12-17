@@ -1,0 +1,7 @@
+_src
+promo-shots
+promo-video
+analytics/data
+analytics/__pycache__
+**/*.md
+**/*.pyc
