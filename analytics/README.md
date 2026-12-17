@@ -192,6 +192,19 @@ python analytics\server.py
 | `TZ_OFFSET_HOURS` | `8` | 看板按哪个时区切天/小时 |
 | `TRUST_PROXY` | `auto` | 是否相信 `X-Forwarded-For`。`auto`：只有直连来源是内网/回环地址（同机代理或 Sealos ingress）才信；`1` 总是信；`0` 从不信（直接对公网暴露、没有反代时设成 `0`） |
 
+## 当前线上部署（2026-12-17，Sealos 杭州区）
+
+| 项 | 值 |
+| --- | --- |
+| 图谱首页 / 看板 | `https://whvyyxyifxcl.sealoshzh.site/` 、`https://whvyyxyifxcl.sealoshzh.site/admin` |
+| 应用 | `a5-kg`，1 实例，CPU 100m / 内存 256Mi，容器端口 8080（公网 https） |
+| 镜像 | `ghcr.io/uzhang06-cpu/avengers5-kg:latest`，推送 `analytics/**` 后由 `.github/workflows/docker-publish.yml` 自动构建（linux/amd64）并推到 GHCR |
+| 数据库 | `a5-pg`（PostgreSQL 16.4），0.5 Core / 512Mi / 磁盘 3Gi，内网 `a5-pg-postgresql.ns-lcx71hsw.svc:5432`，业务库 `a5kg` |
+| 账号 | 读写 `postgres`；只读 `a5_analyst`（应用启动时自动创建授权） |
+| 密钥 | `ADMIN_TOKEN`、`DATABASE_URL`、`ANALYST_DATABASE_URL` 只配在 Sealos 应用管理的「环境变量」里，不在仓库里 |
+
+改了后端代码要上线：`git push` 到 main → 等 GitHub Actions 的 `build-app-image` 跑完 → 在 Sealos 应用管理里点 `a5-kg` 的「重启」（镜像 tag 是 `latest`，重启拉新镜像）。
+
 ## 部署到 Sealos
 
 线上是两块：**一个 PostgreSQL 数据库应用** + **一个 a5-kg 应用**。应用无状态，数据库单独管数据。
