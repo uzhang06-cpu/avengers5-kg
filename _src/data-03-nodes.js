@@ -127,7 +127,7 @@ NODES.push(
     aliases: ['Gambit', 'Remy LeBeau', '牌皇', '查宁·塔图姆', 'Channing Tatum', 'X战警', '死侍与金刚狼']
   },
 
-  /* ---------- 反派 / 塔洛坎 ---------- */
+  /* ---------- 反派 / 塔洛坎（已拆成两个阵营） ---------- */
   {
     id: 'doom', shortName: '毁灭博士', full: 'Victor von Doom · 毁灭博士 / 拉脱维亚统治者', role: '拉脱维亚统治者 · 头号反派',
     faction: 'villains', icon: 'ironmask', tier: 1, r: 35, home: { x: 85, y: -5 },
@@ -141,7 +141,7 @@ NODES.push(
   },
   {
     id: 'namor', shortName: '纳摩', full: 'Namor · 纳摩 / 塔洛坎国王', role: '塔洛坎国王 · 水下变种人',
-    faction: 'villains', icon: 'trident', tier: 2, r: 27, home: { x: 45, y: 112 },
+    faction: 'talokan', icon: 'trident', tier: 2, r: 27, home: { x: 45, y: 112 },
     actor: '特诺切·韦尔塔', status: '官宣主演 · 塔洛坎国王', statusKind: 'confirmed',
     life: 'alive', lifeNote: '塔洛坎国王、水下变种人',
     debut: 'wf',

@@ -76,12 +76,20 @@ const FACTIONS = {
     aura: { rx: 100, ry: 80 }
   },
   villains: {
-    name: '反派 / 塔洛坎',
+    name: '反派',
     filter: '反派',
-    desc: '头号反派毁灭博士，和跟瓦坎达有杀母之仇的纳摩',
+    desc: '头号反派毁灭博士：拉脱维亚统治者，不是托尼的变体',
     color: '#EF4444', light: '#FECACA', deep: '#7F1D1D',
-    anchor: { x: 65, y: 54 },
-    aura: { rx: 80, ry: 102 }
+    anchor: { x: 85, y: -5 },
+    aura: { rx: 72, ry: 72 }
+  },
+  talokan: {
+    name: '塔洛坎',
+    filter: '塔洛坎',
+    desc: '塔洛坎国王纳摩，跟瓦坎达有杀母之仇',
+    color: '#14B8A6', light: '#99F6E4', deep: '#134E4A',
+    anchor: { x: 45, y: 112 },
+    aura: { rx: 64, ry: 64 }
   },
   shield: {
     name: '神盾局 / 退休线',

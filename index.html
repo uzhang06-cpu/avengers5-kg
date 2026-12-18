@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <title>复联5 · 人物关系图谱 | 开画前大白话速通</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23090B10'/%3E%3Cpath d='M20 7.5l11.5 23h-5.2L20 17.2 13.7 30.5H8.5L20 7.5z' fill='%23F59E0B'/%3E%3C/svg%3E">
-<meta name="description" content="《复仇者联盟5：毁灭之日》开画前速通：35 位核心人物、86 段关系，按初代复仇者、现役复仇者、新复仇者、X战警、神奇四侠等 11 个阵营整理，每人标明初登场电影、生死状态和《复联5》官宣情况。">
+<meta name="description" content="《复仇者联盟5：毁灭之日》开画前速通：35 位核心人物、86 段关系，按初代复仇者、现役复仇者、新复仇者、X战警、神奇四侠等 12 个阵营整理，每人标明初登场电影、生死状态和《复联5》官宣情况。">
 <style>
 /* ============================================================
    Avengers: Doomsday · Cinematic Knowledge Graph
@@ -1931,12 +1931,20 @@ const FACTIONS = {
     aura: { rx: 100, ry: 80 }
   },
   villains: {
-    name: '反派 / 塔洛坎',
+    name: '反派',
     filter: '反派',
-    desc: '头号反派毁灭博士，和跟瓦坎达有杀母之仇的纳摩',
+    desc: '头号反派毁灭博士：拉脱维亚统治者，不是托尼的变体',
     color: '#EF4444', light: '#FECACA', deep: '#7F1D1D',
-    anchor: { x: 65, y: 54 },
-    aura: { rx: 80, ry: 102 }
+    anchor: { x: 85, y: -5 },
+    aura: { rx: 72, ry: 72 }
+  },
+  talokan: {
+    name: '塔洛坎',
+    filter: '塔洛坎',
+    desc: '塔洛坎国王纳摩，跟瓦坎达有杀母之仇',
+    color: '#14B8A6', light: '#99F6E4', deep: '#134E4A',
+    anchor: { x: 45, y: 112 },
+    aura: { rx: 64, ry: 64 }
   },
   shield: {
     name: '神盾局 / 退休线',
@@ -2489,7 +2497,7 @@ NODES.push(
     aliases: ['Gambit', 'Remy LeBeau', '牌皇', '查宁·塔图姆', 'Channing Tatum', 'X战警', '死侍与金刚狼']
   },
 
-  /* ---------- 反派 / 塔洛坎 ---------- */
+  /* ---------- 反派 / 塔洛坎（已拆成两个阵营） ---------- */
   {
     id: 'doom', shortName: '毁灭博士', full: 'Victor von Doom · 毁灭博士 / 拉脱维亚统治者', role: '拉脱维亚统治者 · 头号反派',
     faction: 'villains', icon: 'ironmask', tier: 1, r: 35, home: { x: 85, y: -5 },
@@ -2503,7 +2511,7 @@ NODES.push(
   },
   {
     id: 'namor', shortName: '纳摩', full: 'Namor · 纳摩 / 塔洛坎国王', role: '塔洛坎国王 · 水下变种人',
-    faction: 'villains', icon: 'trident', tier: 2, r: 27, home: { x: 45, y: 112 },
+    faction: 'talokan', icon: 'trident', tier: 2, r: 27, home: { x: 45, y: 112 },
     actor: '特诺切·韦尔塔', status: '官宣主演 · 塔洛坎国王', statusKind: 'confirmed',
     life: 'alive', lifeNote: '塔洛坎国王、水下变种人',
     debut: 'wf',
